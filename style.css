@@ -1,0 +1,971 @@
+/* ================= TIPOGRAFÍAS ================= */
+
+@font-face {
+    font-family: 'Designer';
+    src: url("tipografias/Alqest-Regular.otf") format('opentype');
+}
+
+@font-face {
+    font-family: 'Texto';
+    src: url("tipografias/Kaviera-Regular.otf") format('opentype');
+}
+
+
+/* ================= CONFIG GENERAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+
+    background-image: url("img/fondo\ 4.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    color: #491212;
+
+    font-family: 'Texto';
+    font-size: 22px; /* cambia el tamaño general */
+
+    overflow-x: hidden;
+}
+
+
+/* capa suave sobre imagen */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(255, 197, 159, 0.79);
+
+    top: 0;
+    left: 0;
+
+    z-index: -1;
+
+}
+
+
+/* ================= HEADER ================= */
+
+header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 8%;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 15% 20%,
+            rgba(242, 120, 28, .75),
+            transparent 25%),
+
+        radial-gradient(circle at 85% 60%,
+            rgba(255, 198, 159, .65),
+            transparent 30%),
+
+        rgba(73, 18, 18, .45);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border-radius: 0 0 35px 35px;
+
+    border-bottom: 1px solid rgba(255, 198, 159, .25);
+
+    box-shadow:
+        0 0 30px rgba(242, 120, 28, .2),
+        inset 0 0 20px rgba(255, 198, 159, .1),
+        0 10px 35px rgba(0, 0, 0, .2);
+
+}
+
+/* brillo superior */
+
+header::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    top: -200px;
+    left: -120px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(242, 120, 28, .8),
+            transparent 70%);
+
+    filter: blur(90px);
+
+    animation: brilloHeader 8s infinite alternate;
+
+}
+
+/* brillo inferior */
+
+header::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    bottom: -200px;
+    right: -100px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(255, 198, 159, .8),
+            transparent 70%);
+
+    filter: blur(90px);
+
+    animation: brilloHeader2 10s infinite alternate;
+
+}
+
+/* mantiene el contenido encima */
+
+header>* {
+
+    position: relative;
+    z-index: 2;
+
+}
+
+
+
+.logo-img {
+
+    width: 80px;
+    height: auto;
+    object-fit: contain;
+
+}
+
+
+nav ul {
+
+    display: flex;
+    list-style: none;
+    gap: 40px;
+
+}
+
+
+nav a {
+
+    text-decoration: none;
+    color: #491212;
+
+    font-family: 'Designer';
+
+    font-size: 20px;
+
+    transition: .4s;
+
+    position: relative;
+
+}
+
+
+nav a::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -8px;
+    left: 0;
+
+    width: 0;
+    height: 3px;
+
+    background: #D33D40;
+
+    transition: .4s;
+
+    border-radius: 30px;
+
+}
+
+
+nav a:hover {
+
+    color: #D33D40;
+
+}
+
+nav a:hover::after {
+
+    width: 100%;
+
+}
+
+
+.btn {
+
+    padding: 12px 25px;
+
+    border: none;
+
+    background: #D33D40;
+
+    color: #FFC69F;
+
+    border-radius: 40px;
+
+    font-family: 'Designer';
+
+    cursor: pointer;
+
+    transition: .5s;
+
+}
+
+.btn:hover {
+
+    transform: translateY(-5px);
+
+    background: #491212;
+
+}
+
+
+/* ================= HERO ================= */
+
+.hero-text h1 img {
+
+    width: 480px;
+    height: auto;
+
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gorra-img {
+    width: 120px;              /* Hace la imagen más pequeña */
+    max-width: 70%;
+    border: 12px solid #FFFFFF; /* Margen/blanco alrededor */
+    border-radius: 20px;        /* Opcional: esquinas suaves */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25); /* Opcional: efecto cinematográfico */
+}
+
+.Merch-img{
+    width: 120px; /* Cambia el tamaño */
+    max-width: 70%;
+    padding: 20px; /* Espacio blanco alrededor */
+    background-color: #FFFFFF; /* Fondo blanco */
+    border-radius: 20px; /* Opcional: bordes redondeados */
+    display: block;
+}
+
+.hero {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 200px 8%;
+
+    gap: 70px;
+
+}
+
+
+.hero-text {
+
+    flex: 1;
+
+}
+
+.hero-text h1 {
+
+    font-family: 'Designer';
+
+    font-size: 65px;
+
+    color: #D33D40;
+
+    margin-bottom: 25px;
+
+    line-height: 1.1;
+
+}
+
+
+.hero-text p {
+
+    font-family: 'Texto';
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+
+    font-size: 20px;
+
+}
+
+
+.hero button {
+
+    padding: 15px 30px;
+
+    border: none;
+
+    background: #F2781C;
+
+    color: #FFC69F;
+
+    font-family: 'Designer';
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    transition: .5s;
+
+}
+
+.hero button:hover {
+
+    background: #491212;
+
+}
+
+
+.hero-image {
+
+    flex: 1;
+
+}
+
+
+.hero-image img {
+
+    width: 100%;
+
+    border-radius: 40px;
+
+    box-shadow:
+        0 20px 40px rgba(73, 18, 18, .2);
+
+}
+
+
+/* ================= SERVICIOS ================= */
+
+.servicios {
+
+    padding: 120px 8%;
+
+    text-align: center;
+
+}
+
+
+.servicios h2 {
+
+    font-family: 'Designer';
+
+    font-size: 45px;
+
+    color: #D33D40;
+
+    margin-bottom: 50px;
+
+}
+
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 35px;
+
+}
+
+
+.card {
+
+    background: #FFFFFF;
+
+    padding: 25px;
+
+    border-radius: 35px;
+
+    transition: .5s;
+
+    box-shadow:
+        0 10px 30px rgba(73, 18, 18, .15);
+
+}
+
+
+.card:hover {
+
+    transform: translateY(-10px);
+
+}
+
+
+.card img {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    border-radius: 25px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.card h3 {
+
+    font-family: 'Designer';
+
+    margin-bottom: 15px;
+
+    color: #D33D40;
+
+}
+
+
+.card p {
+
+    font-family: 'Texto';
+
+    margin-bottom: 20px;
+
+}
+
+
+.card a {
+
+    text-decoration: none;
+
+    color: #F2781C;
+
+    font-family: 'Designer';
+
+}
+
+
+/* ================= NOSOTROS ================= */
+
+.nosotros {
+
+    padding: 120px 8%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 60px;
+
+}
+
+
+.nosotros-img {
+
+    flex: 1;
+
+}
+
+
+.nosotros img {
+
+    width: 100%;
+
+    border-radius: 35px;
+
+}
+
+
+.nosotros-text {
+
+    flex: 1;
+
+}
+
+
+.nosotros-text h2 {
+
+    font-family: 'Designer';
+
+    font-size: 45px;
+
+    color: #D33D40;
+
+    margin-bottom: 20px;
+
+}
+
+
+.nosotros-text p {
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+
+}
+
+
+.nosotros button {
+
+    padding: 15px 30px;
+
+    border: none;
+
+    background: #F2781C;
+
+    color: #FFC69F;
+
+    font-family: 'Designer';
+
+    border-radius: 40px;
+
+}
+
+
+/* ================= FOOTER ================= */
+
+
+/* ================= FOOTER ================= */
+
+footer {
+
+    background:
+
+        radial-gradient(circle at top left,
+            rgba(242, 120, 28, .45),
+            transparent 35%),
+
+        radial-gradient(circle at bottom right,
+            rgba(255, 198, 159, .35),
+            transparent 35%),
+
+        rgba(73, 18, 18, .82);
+
+    color: #FFC69F;
+
+    padding: 80px 8%;
+
+    border-radius: 50px 50px 0 0;
+
+    border-top: 1px solid rgba(255, 198, 159, .25);
+
+    box-shadow:
+        0 0 25px rgba(242, 120, 28, .15),
+        inset 0 0 20px rgba(255, 198, 159, .08);
+
+}
+
+
+/* contenido interno (sin cambios estructurales) */
+
+.footer-container {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 35px;
+
+}
+
+.footer-container h3 {
+
+    font-family: 'Designer';
+
+    margin-bottom: 15px;
+
+    color: #F2781C;
+
+}
+
+.footer-container p {
+
+    font-family: 'Texto';
+
+    margin-bottom: 10px;
+
+}
+
+.copy {
+
+    text-align: center;
+
+    margin-top: 30px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 198, 159, .4);
+
+}
+
+/* ================= ANIMACIONES ================= */
+
+@keyframes brilloHeader {
+
+    from {
+
+        transform: translate(0, 0);
+
+    }
+
+    to {
+
+        transform: translate(100px, 50px);
+
+    }
+
+}
+
+@keyframes brilloHeader2 {
+
+    from {
+
+        transform: translate(0, 0);
+
+    }
+
+    to {
+
+        transform: translate(-80px, -50px);
+
+    }
+
+}
+
+@keyframes footerGlow1 {
+
+    from {
+
+        transform: translateX(0);
+
+    }
+
+    to {
+
+        transform: translateX(120px);
+
+    }
+
+}
+
+@keyframes footerGlow2 {
+
+    from {
+
+        transform: translateX(0);
+
+    }
+
+    to {
+
+        transform: translateX(-120px);
+
+    }
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px) {
+
+    .hero,
+    .nosotros {
+
+        flex-direction: column;
+
+    }
+
+    .cards {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .footer-container {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media(max-width:768px) {
+
+    nav {
+
+        display: none;
+
+    }
+
+    .cards {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .footer-container {
+
+        grid-template-columns: 1fr;
+        text-align: center;
+
+    }
+
+    .hero-text h1 {
+
+        font-size: 42px;
+
+    }
+
+}
+
+/* ================= BOTONES INTERACTIVOS ================= */
+
+.btn,
+.hero button,
+.nosotros button {
+
+    position: relative;
+
+    padding: 15px 30px;
+
+    overflow: hidden;
+
+    border: 3px solid #F2781C;
+
+    background: #D33D40;
+
+    color: #FFC69F;
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    transition: all .5s ease;
+
+    box-shadow:
+        0 0 0px #F2781C,
+        0 0 20px rgba(242, 120, 28, .4);
+
+}
+
+
+/* brillo animado */
+
+.btn::before,
+.hero button::before,
+.nosotros button::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(90deg,
+            transparent,
+            #FFC69F,
+            transparent);
+
+    opacity: .5;
+
+    transition: .8s;
+
+}
+
+
+/* efectos hover */
+
+.btn:hover,
+.hero button:hover,
+.nosotros button:hover {
+
+    transform:
+        translateY(-8px) scale(1.05);
+
+    background: #491212;
+
+    border-color: #D33D40;
+
+    box-shadow:
+        0 0 20px #F2781C,
+        0 0 40px rgba(211, 61, 64, .6);
+
+}
+
+
+/* movimiento de brillo */
+
+.btn:hover::before,
+.hero button:hover::before,
+.nosotros button:hover::before {
+
+    left: 120%;
+
+}
+
+
+/* click */
+
+.btn:active,
+.hero button:active,
+.nosotros button:active {
+
+    transform:
+        scale(.95);
+
+}
+
+
+/* animación suave continua */
+
+@keyframes flotante {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+
+}
+
+.btn,
+.hero button,
+.nosotros button {
+
+    animation: flotante 3s infinite ease-in-out;
+
+}
+
+/* ================= FLORES DECORATIVAS ================= */
+
+.decor {
+
+    position: absolute;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    opacity: .85;
+
+}
+
+/* esquina izquierda debajo del header */
+
+.decor-esquina {
+
+    width: 220px;
+
+    top: 120px;
+
+    left: -30px;
+
+}
+
+/* mitad de página */
+
+.decor-espiral {
+
+    width: 180px;
+
+    top: 900px;
+
+    right: 40px;
+
+}
+
+/* mitad de página */
+
+.decor-flores {
+
+    width: 150px;
+
+    top: 700px;
+
+    left: 50px;
+
+}
+
+/* ===== DIFUMINADO ROJO EN LOS BORDES ===== */
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at left center,
+            rgba(211, 61, 64, .35),
+            transparent 35%),
+
+        radial-gradient(circle at right center,
+            rgba(211, 61, 64, .35),
+            transparent 35%),
+
+        radial-gradient(circle at top center,
+            rgba(211, 61, 64, .20),
+            transparent 40%);
+
+    z-index: -1;
+
+}
